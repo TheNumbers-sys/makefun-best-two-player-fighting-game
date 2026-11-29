@@ -1,0 +1,1 @@
+export function pilotCommands(world){const[a,b]=world.fighters;return[a,b].map((f,i)=>{const enemy=world.fighters[1-i],dist=Math.abs(enemy.x-f.x),dir=enemy.x>f.x?1:-1,seed=(world.frame*13+i*29)%97;return{dir:dist>145?dir:dist<93?-dir:0,block:seed<13&&dist<145,jump:seed===25&&dist>150,jab:dist<f.reach+10&&seed%31===2,kick:dist<124&&seed%37===5,special:f.meter>=50&&seed%73===7}})}
